@@ -1,0 +1,56 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle glassmorphism utility calibrated for high WCAG AA contrast */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+}
+
+.dark .glass-panel {
+  background: rgba(11, 17, 35, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(56, 189, 248, 0.14);
+}
+
+.cybershield-grid-bg {
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(37, 99, 235, 0.13), transparent 40%),
+    radial-gradient(circle at 84% 18%, rgba(124, 58, 237, 0.12), transparent 38%);
+}
+
+.dark .cybershield-grid-bg {
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.12), transparent 36%),
+    radial-gradient(circle at 85% 16%, rgba(139, 92, 246, 0.12), transparent 36%),
+    linear-gradient(to bottom, rgba(5, 8, 20, 0.96), rgba(7, 11, 26, 1));
+}

@@ -1,0 +1,8 @@
+{
+  "name": "CyberShield",
+  "description": "Integrated File Storage and Password Security System featuring local AES-256-GCM file encryption, IndexedDB secure vault, and cryptographic password security tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

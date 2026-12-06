@@ -1,0 +1,127 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile and CyberShield security preferences.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID matching document ID."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "User display name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160,
+          "description": "Verified account email address."
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["dark", "light"],
+          "description": "Preferred UI color theme."
+        },
+        "defaultIterations": {
+          "type": "integer",
+          "description": "Default PBKDF2-SHA256 iteration count (100000 to 1000000)."
+        },
+        "autoSaveEncrypted": {
+          "type": "boolean",
+          "description": "Automatically store newly encrypted files in browser IndexedDB vault."
+        },
+        "clearClipboardSeconds": {
+          "type": "integer",
+          "description": "Seconds before copied generated passwords are cleared (0 to 300)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of profile creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last profile update."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "theme",
+        "defaultIterations",
+        "autoSaveEncrypted",
+        "clearClipboardSeconds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SecurityActivity": {
+      "title": "SecurityActivity",
+      "description": "Audit log entry for cryptographic operations (contains zero secrets or file contents).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "ENCRYPT",
+            "DECRYPT",
+            "STORE",
+            "DELETE",
+            "PASSWORD_CHECK",
+            "PASSWORD_GEN"
+          ],
+          "description": "Type of local security operation performed."
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Non-sensitive activity label (e.g. filename or Password Audit)."
+        },
+        "detail": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Summary metadata (e.g. AES-256-GCM · PBKDF2 600k)."
+        },
+        "sizeBytes": {
+          "type": "integer",
+          "description": "Byte size associated with file operation, or 0."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when activity occurred."
+        }
+      },
+      "required": ["uid", "action", "label", "detail", "sizeBytes", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile and security preferences."
+    },
+    "/users/{userId}/activities/{activityId}": {
+      "schema": { "$ref": "#/entities/SecurityActivity" },
+      "description": "Owner-only cryptographic activity history."
+    }
+  }
+}
